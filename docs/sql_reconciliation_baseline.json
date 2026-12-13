@@ -1,0 +1,65 @@
+{
+  "evidence_type": "SSMS rerun; SQL 01 first-run result image and repeat-run confirmation; SQL 02 displayed controls confirmed in SSMS; SQL 03/04 exported CSVs recomputed in Python",
+  "review_date": "2026-12-02",
+  "source_script": "sql_notebook/03_negative_price_events.sql",
+  "sql_rerun_verified": true,
+  "sql_rerun_verification_method": "SSMS execution followed by file-based Python reconciliation; the verification script does not connect to SQL Server",
+  "sql_server_connected_by_verifier": false,
+  "metrics": {
+    "TotalRows": 105120,
+    "TotalEvents": 1862,
+    "TotalNegativeIntervals": 25177,
+    "MaximumDurationMinutes": 2545
+  },
+  "sql01": {
+    "first_run_screenshot_checked": true,
+    "both_runs_total_rows": 105120,
+    "duplicate_groups": 0,
+    "non_five_minute_gaps": 0,
+    "source_files": 12,
+    "primary_key_independently_inspected": false,
+    "confirmed_completed_runs": 2
+  },
+  "sql02": {
+    "evidence": "Displayed key controls confirmed in SSMS; no CSV export",
+    "JuneAveragePrice": 264.6,
+    "Hour12NegativePercent": 54.57,
+    "WeekdayNegativePercent": 21.99,
+    "WeekendNegativePercent": 28.88,
+    "JuneAbove1000Intervals": 161,
+    "JuneAtOrBelow1000AveragePrice": 137.37
+  },
+  "sql03_export": "outputs/sql_03_event_summary.csv",
+  "sql04_export": "outputs/sql_04_demand_groups.csv",
+  "export_verification": "outputs/sql_export_verification.json",
+  "threshold_comparison": {
+    "exported_mw": [
+      4344.09263,
+      5251.96686
+    ],
+    "python_exact_terciles_mw": [
+      4344.093333333333,
+      5251.976666666664
+    ],
+    "all_105120_group_labels_identical": true,
+    "interpretation": "Export thresholds match quantiles at 0.333333 and 0.666666 to five decimals. Percentile-input precision is a possible explanation; the exact executed expression was not captured. Both pairs yield identical group assignments."
+  },
+  "source_exports": [
+    {
+      "path": "outputs/sql_03_event_summary.csv",
+      "sha256": "3e40f28373fa0807943436d5e37ff195636a5dfb7b2d296aeff433118dfa34e1",
+      "size_bytes": 36
+    },
+    {
+      "path": "outputs/sql_04_demand_groups.csv",
+      "sha256": "39c1386df38aada488cee5cd836b47a48b7b70eeadc1610596015cfe31df760d",
+      "size_bytes": 271
+    }
+  ],
+  "limits": [
+    "Executed SQL text and server schema were not independently captured.",
+    "SQL 04 threshold precision differs from exact thirds; all price-row memberships and group summaries agree.",
+    "Saved notebook outputs and older verification JSONs predate this refresh unless regenerated."
+  ],
+  "previous_evidence_type": "manual transcription of earlier SQL output"
+}

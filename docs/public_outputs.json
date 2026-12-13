@@ -1,0 +1,10 @@
+{
+  "policy": "Only four figures and the Excel workbook are published under outputs/. Generated CSV and JSON exports and the interval-level PBIX stay local. The compact report is packaged separately under powerbi/.",
+  "paths": [
+    "outputs/negative_price_model_evaluation.png",
+    "outputs/renewable_capture_price_monthly.png",
+    "outputs/residual_demand_comparison.png",
+    "outputs/solar_price_states.png",
+    "outputs/reporting/VIC_Energy_Summary_2025.xlsx"
+  ]
+}

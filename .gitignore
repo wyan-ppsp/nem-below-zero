@@ -1,0 +1,45 @@
+# Python and notebook caches
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.pytest_cache/
+.venv/
+venv/
+# Local configuration and credentials
+.env
+.env.*
+!.env.example
+project_config.local.json
+# Local raw inputs and generated archives
+data_raw/
+notebooks/archive/
+archive/
+# Public figures and workbook
+/outputs/*
+!/outputs/reporting/
+/outputs/reporting/*
+!/outputs/negative_price_model_evaluation.png
+!/outputs/renewable_capture_price_monthly.png
+!/outputs/residual_demand_comparison.png
+!/outputs/solar_price_states.png
+!/outputs/reporting/VIC_Energy_Summary_2025.xlsx
+/powerbi/*
+!/powerbi/Market_Overview.png
+!/powerbi/Renewable_Value.png
+# Distribution and editor artifacts
+dist/
+*.zip
+.DS_Store
+Thumbs.db
+~$*
+.vscode/
+
+.idea/
+/notebooks/Untitled.ipynb
+/.virtual_documents/
+/anaconda_projects/
+
+# Full-resolution report stays local. Only the compact report is published.
+*.pbix
+
+!/powerbi/NEM_Below_Zero.pbix

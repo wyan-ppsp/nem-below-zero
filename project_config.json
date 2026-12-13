@@ -1,0 +1,8 @@
+{
+  "data_directory": "data_raw",
+  "output_directory": "outputs",
+  "analysis_year": 2025,
+  "region": "VIC1",
+  "interval_minutes": 5,
+  "quality_mode": "all_categories"
+}
